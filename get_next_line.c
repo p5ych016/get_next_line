@@ -6,7 +6,14 @@
 /*   By: ayouikan <ayouikan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 09:55:42 by ayouikan          #+#    #+#             */
-/*   Updated: 2026/11/15 10:55:35 by ayouikan         ###   ########.fr       */
+/*   Updated: 2026/11/16 16:58:08 by ayouikan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "get_next_line.h"
+
+char *get_next_line(int fd)
+{
+    if(fd == -1 || BUFFER_SIZE <= 0)
+    return(NULL); 
+}
