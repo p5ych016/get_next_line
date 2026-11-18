@@ -119,3 +119,20 @@ char    *ft_substr(char const *s, unsigned int start, size_t len)
         sub[i] = '\0';
         return (sub);
 }
+char	*ft_strdup(const char *s)
+{
+	char	*str;
+	int		i;
+
+	i = 0;
+	str = malloc(ft_strlen(s) + 1);
+	if (!str)
+		return (NULL);
+	while (s[i])
+	{
+		str[i] = s[i];
+		i++;
+	}
+	str[i] = '\0';
+	return (str);
+}
