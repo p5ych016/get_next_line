@@ -6,7 +6,7 @@
 /*   By: ayouikan <ayouikan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 09:55:42 by ayouikan          #+#    #+#             */
-/*   Updated: 2026/11/16 16:58:08 by ayouikan         ###   ########.fr       */
+/*   Updated: 2026/11/18 14:20:22 by ayouikan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,11 +91,4 @@ char *get_next_line(int fd)
         return (free(storge),storge = NULL,NULL);
     storge = up_storge(storge);
     return(line);
-}
-#include <stdio.h>
-int main ()
-{
-    int fd = open("hello.txt",O_RDONLY);
-    printf("%s",get_next_line(fd));
-    printf("%s",get_next_line(fd));
 }
