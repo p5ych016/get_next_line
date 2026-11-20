@@ -5,89 +5,110 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: ayouikan <ayouikan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/15 09:55:42 by ayouikan          #+#    #+#             */
-/*   Updated: 2026/11/20 11:29:41 by ayouikan         ###   ########.fr       */
+/*   Created: 2026/11/20 15:52:55 by ayouikan          #+#    #+#             */
+/*   Updated: 2026/11/20 15:52:58 by ayouikan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-static int ft_read(int fd , char **storge)
+static char	*ft_strdup(const char *s)
 {
-    char *buffer;
-    char *tmp;
-    int r_bytes;
+	char	*str;
+	int		i;
 
-    buffer = malloc(BUFFER_SIZE +1);
-    if(!buffer)
-        return -1;
-    while(!ft_strchr(*storge,'\n'))
-    {
-        r_bytes = read(fd,buffer,BUFFER_SIZE);
-        if(r_bytes < 0)
-            return (free(buffer),-1);
-        if(r_bytes == 0)
-            break;
-        buffer[r_bytes] = '\0';
-        tmp = ft_strjoin(*storge,buffer);
-        if(!tmp)
-            return (free(buffer),-1);    
-        free(*storge);  
-        *storge = tmp;
-    }
-    free(buffer);
-    return(0);
+	i = 0;
+	str = malloc(ft_strlen(s) + 1);
+	if (!str)
+		return (NULL);
+	while (s[i])
+	{
+		str[i] = s[i];
+		i++;
+	}
+	str[i] = '\0';
+	return (str);
 }
-static char *find_line(char *storge)
-{
-    char *line;
-    int i;
 
-    i = 0;
-    while(storge[i] && storge[i] != '\n')
-        i++;
-    if(storge[i] == '\n')
-        i++;
-    line = ft_substr(storge,0,i);   
-    return line;
+static int	ft_read(int fd, char **storge)
+{
+	char	*buffer;
+	char	*tmp;
+	int		r_bytes;
+
+	buffer = malloc(BUFFER_SIZE + 1);
+	if (!buffer)
+		return (-1);
+	while (!ft_strchr(*storge, '\n'))
+	{
+		r_bytes = read(fd, buffer, BUFFER_SIZE);
+		if (r_bytes < 0)
+			return (free(buffer), -1);
+		if (r_bytes == 0)
+			break ;
+		buffer[r_bytes] = '\0';
+		tmp = ft_strjoin(*storge, buffer);
+		if (!tmp)
+			return (free(buffer), -1);
+		free(*storge);
+		*storge = tmp;
+	}
+	free(buffer);
+	return (0);
 }
-static char *up_storge(char *storge)
-{
-    char *up_storge;
-    size_t end;
-    size_t start;
 
-    start = 0;
-    while(storge[start] && storge[start] != '\n')
-        start++;
-    if(storge[start] == '\n')
-        start++;
-    end = ft_strlen(storge + start);
-    up_storge = ft_substr(storge,start,end);
-    free(storge);
-    if(!up_storge || !up_storge[0])
-    {
-        free(up_storge);
-        return NULL;
-    }
-    return up_storge;
+static char	*find_line(char *storge)
+{
+	char	*line;
+	int		i;
+
+	i = 0;
+	while (storge[i] && storge[i] != '\n')
+		i++;
+	if (storge[i] == '\n')
+		i++;
+	line = ft_substr(storge, 0, i);
+	return (line);
 }
-char *get_next_line(int fd)
-{
-    static char *storge;
-    char *line;
 
-    if(fd < 0 || BUFFER_SIZE <= 0)
-        return NULL;
-    if(!storge)
-        storge = ft_strdup("");
-    if(!storge || ft_read(fd,&storge) < 0)
-        return (free(storge),storge = NULL,NULL);
-    if(!storge[0])
-        return (free(storge),storge = NULL,NULL);
-    line = find_line(storge);
-    if(!line)
-        return (free(storge),storge = NULL,NULL);
-    storge = up_storge(storge);
-    return(line);
+static char	*up_storge(char *storge)
+{
+	char	*up_storge;
+	size_t	end;
+	size_t	start;
+
+	start = 0;
+	while (storge[start] && storge[start] != '\n')
+		start++;
+	if (storge[start] == '\n')
+		start++;
+	end = ft_strlen(storge + start);
+	up_storge = ft_substr(storge, start, end);
+	free(storge);
+	if (!up_storge || !up_storge[0])
+	{
+		free(up_storge);
+		return (NULL);
+	}
+	return (up_storge);
+}
+
+char	*get_next_line(int fd)
+{
+	static char	*storge;
+	char		*line;
+
+	if (fd < 0 || BUFFER_SIZE <= 0)
+		return (NULL);
+	if (!storge)
+		storge = ft_strdup("");
+	if (!storge || ft_read(fd, &storge) < 0)
+		return (free(storge), storge = NULL, NULL);
+	if (!storge[0])
+		return (free(storge), storge = NULL, NULL);
+	line = find_line(storge);
+	if (!line)
+		return (free(storge), storge = NULL, NULL);
+	storge = up_storge(storge);
+	return (line);
 }
