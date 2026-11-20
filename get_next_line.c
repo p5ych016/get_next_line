@@ -6,12 +6,11 @@
 /*   By: ayouikan <ayouikan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 09:55:42 by ayouikan          #+#    #+#             */
-/*   Updated: 2026/11/18 14:20:22 by ayouikan         ###   ########.fr       */
+/*   Updated: 2026/11/20 11:29:41 by ayouikan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
-#include <fcntl.h>
 
 static int ft_read(int fd , char **storge)
 {
@@ -32,8 +31,8 @@ static int ft_read(int fd , char **storge)
         buffer[r_bytes] = '\0';
         tmp = ft_strjoin(*storge,buffer);
         if(!tmp)
-            return (free(buffer),-1);
-        free(*storge);
+            return (free(buffer),-1);    
+        free(*storge);  
         *storge = tmp;
     }
     free(buffer);
@@ -49,7 +48,7 @@ static char *find_line(char *storge)
         i++;
     if(storge[i] == '\n')
         i++;
-    line = ft_substr(storge,0,i);    
+    line = ft_substr(storge,0,i);   
     return line;
 }
 static char *up_storge(char *storge)

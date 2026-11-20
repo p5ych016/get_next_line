@@ -6,7 +6,7 @@
 /*   By: ayouikan <ayouikan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 09:55:22 by ayouikan          #+#    #+#             */
-/*   Updated: 2026/11/16 16:59:01 by ayouikan         ###   ########.fr       */
+/*   Updated: 2026/11/19 12:07:50 by ayouikan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 #include <unistd.h>
 
 #ifndef BUFFER_SIZE
-#define BUFFER_SIZE 12
+#define BUFFER_SIZE 42
 #endif
 
 char *get_next_line(int fd);
