@@ -140,6 +140,26 @@ Reading from standard input works too, since it is just file descriptor `0`:
 printf 'hello\nworld' | ./gnl /dev/stdin
 ```
 
+### Automated test script
+
+The script `test_get_next_line.sh` compiles and tests the function for you, so no `main.c` is needed.
+
+From the project folder:
+
+```sh
+bash test_get_next_line.sh
+```
+
+Or give it the path to the project:
+
+```sh
+bash test_get_next_line.sh path/to/get_next_line
+```
+
+It tests the mandatory files, and the bonus files if they exist, with several `BUFFER_SIZE` values (the default, 1, 2, 41, 42, 43, 1000 and 10000000). AddressSanitizer is enabled when your compiler supports it. Each group prints its passed and failed counts, and failed cases are marked `KO`.
+
+You can also test manually, as described below.
+
 ### Testing the mandatory part
 
 Compile with several buffer sizes, with AddressSanitizer enabled to catch invalid accesses and leaks:
